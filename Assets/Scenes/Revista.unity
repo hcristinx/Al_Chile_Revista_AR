@@ -9627,8 +9627,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 190
-  m_fontSizeBase: 190
+  m_fontSize: 140
+  m_fontSizeBase: 140
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -30292,7 +30292,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Ing. Juan Fernando \xC1ngel Rodr\xEDguez Aguiaga"
+  m_text: "Ing. Juan Fernando \xC1ngel Rodr\xEDguez Agui\xF1aga"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: aed1f34151a0e634dad9f44f8c1351ec, type: 2}
   m_sharedMaterial: {fileID: 8894778389138318105, guid: aed1f34151a0e634dad9f44f8c1351ec, type: 2}
