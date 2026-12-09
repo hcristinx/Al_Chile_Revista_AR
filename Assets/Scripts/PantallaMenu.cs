@@ -16,5 +16,18 @@ namespace AlChile
             contador.text = descubiertos + "/" + Progreso.TotalPlatillos;
             botonExamen.SetActive(descubiertos >= Progreso.TotalPlatillos);
         }
+
+        // Botón "Sí" de Reiniciar experiencia: borra TODO (nombre, volumen, progreso, examen y logros)
+        public void ReiniciarExperiencia()
+        {
+            PlayerPrefs.DeleteAll();
+            PlayerPrefs.Save();
+        }
+
+        // Botón "Salir"
+        public void Salir()
+        {
+            Application.Quit();
+        }
     }
 }

@@ -44,6 +44,7 @@ namespace AlChile
         public Image fondoResultado;
         public TMP_Text textoMensaje;
         public TMP_Text textoCalificacion;
+        public TMP_Text textoEstadisticas;  // correctas, incorrectas y porcentaje
         public TMP_Text textoDetalle;
         public Color verdeClaro;          // fondo si aprueba
         public Color rojoClaro;           // fondo si no aprueba
@@ -137,21 +138,37 @@ namespace AlChile
             panelPreguntas.SetActive(false);
             panelResultado.SetActive(true);
 
+            int total = preguntas.Count;
+            int incorrectas = total - correctas;
+            int porcentaje = Mathf.RoundToInt(correctas * 100f / total);
             bool aprobado = correctas >= minimoParaAprobar;
+
             fondoResultado.color = aprobado ? verdeClaro : rojoClaro;
-            textoCalificacion.text = correctas + "/" + preguntas.Count;
+            textoCalificacion.text = correctas + "/" + total;
+            textoEstadisticas.text = "Correctas: " + correctas + "\nIncorrectas: " + incorrectas + "\nPorcentaje: " + porcentaje + "%";
             Progreso.GuardarCalificacion(correctas);   // se guarda aunque no apruebe
+
             if (aprobado)
             {
                 textoMensaje.text = "¡APROBASTE!";
-                textoDetalle.text = "Ya eres Maestro Al Chile. Desbloqueaste un nuevo logro.";
                 Progreso.AprobarExamen();
             }
             else
             {
                 textoMensaje.text = "NO APROBASTE";
-                textoDetalle.text = "Necesitas " + minimoParaAprobar + " correctas. ¡Inténtalo de nuevo!";
             }
+
+            // Mensaje según cuántas tuvo bien
+            if (correctas == total)
+                textoDetalle.text = "¡Perfecto! Eres todo un Maestro Al Chile. Desbloqueaste un nuevo logro.";
+            else if (correctas >= 13)
+                textoDetalle.text = "¡Excelente! Conoces muy bien la revista. Desbloqueaste un nuevo logro.";
+            else if (aprobado)
+                textoDetalle.text = "¡Bien hecho! Aprobaste y desbloqueaste un logro, pero aún puedes repasar algunas fichas.";
+            else if (correctas >= 6)
+                textoDetalle.text = "¡Casi lo logras! Necesitas " + minimoParaAprobar + " correctas. Repasa las fichas e inténtalo de nuevo.";
+            else
+                textoDetalle.text = "Te falta explorar la revista. Escanea los platillos, lee sus fichas y vuelve a intentarlo.";
         }
     }
 }
